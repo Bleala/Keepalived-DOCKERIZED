@@ -95,7 +95,9 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
   CMD ["/files/scripts/healthcheck.sh"]
 
 # Install runtime dependencies
-RUN apk add --no-cache \
+    # Fix CVE-2026-124747 until new alpine Image is released
+RUN apk upgrade --no-cache && \
+    apk add --no-cache \
       libcrypto3 \
       libnftnl \
       libnl3 \
