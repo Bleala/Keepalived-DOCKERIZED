@@ -1,0 +1,7 @@
+---
+services:
+  keepalived:
+    image: bleala/keepalived:dev
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
